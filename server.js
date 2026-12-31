@@ -1,6 +1,6 @@
 const http = require('http'), fs = require('fs'), path = require('path');
 const aceitar = require('./ws'), auth = require('./auth'), sala = require('./sala'), store = require('./store');
-const publico = path.join(__dirname, '..', 'public'), tipos = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8' };
+const publico = __dirname tipos = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8' };
 let msgs = 0, cpuAntes = process.cpuUsage(), cpu = 0;
 const servidor = http.createServer((req, res) => {
   const json = (s, o) => { res.writeHead(s, { 'content-type': 'application/json' }); res.end(JSON.stringify(o)); };
